@@ -7,7 +7,7 @@ opacity = 0.1
 blur = true
 decorations = "Buttonless"
 option_as_alt = "Both"
-padding = { x = 0, y = 0 }
+padding = { x = 6, y = 0 }
 
 # Font
 [font]
@@ -30,16 +30,22 @@ text   = "#111111"
 # Keybindings (these drive tmux, see below)
 [keyboard]
 bindings = [
+  # Splitting the window into panes
   { key = "T", mods = "Command", chars = "\u0002c" },
   { key = "D", mods = "Command", chars = "\u0002%" },
   { key = "D", mods = "Command|Shift", chars = "\u0002\"" },
-
-  { key = "]", mods = "Command", chars = "\u0002n" },
-  { key = "[", mods = "Command", chars = "\u0002p" },
-  { key = "{", mods = "Command|Shift", chars = "\u0002(" },
-  { key = "}", mods = "Command|Shift", chars = "\u0002)" },
-
   { key = "Return", mods = "Command|Shift", chars = "\u0002z" },
+
+  # Moving around in tmux sessions/windows/panes
+  { key = "]", mods = "Command", chars = "\u0002o" },
+  { key = "[", mods = "Command", chars = "\u0002;" },
+  { key = "}", mods = "Command|Shift", chars = "\u0002n" },
+  { key = "{", mods = "Command|Shift", chars = "\u0002p" },
+  { key = "j", mods = "Command|Shift", chars = "\u0002)" },
+  { key = "k", mods = "Command|Shift", chars = "\u0002(" },
+  { key = "k", mods = "Command", chars = "\u0002w" },
+
+  # Special Shortcuts
   { key = "G", mods = "Command|Shift", chars = "\u0002G" },
   { key = "H", mods = "Command|Shift", chars = "\u0002H" },
 
