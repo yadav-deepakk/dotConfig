@@ -14,25 +14,25 @@ export CPPFLAGS=-I/opt/homebrew/opt/ffmpeg-full/include
 
 # Zsh Line Editor configuration
 bindkey -e
-export EDITOR="vim"
-export VISUAL="vim"
+export EDITOR="vim --clean"
+export VISUAL="vim --clean"
 autoload -Uz edit-command-line
 zle -N edit-command-line
 bindkey '^X^E' edit-command-line
 
 # Shortcut to search on the web
-google(){ open -a Helium "https://www.google.com/search?q=${(j:+:)@}"; }
-youtube(){ open -a Helium "https://www.youtube.com/results?search_query=${(j:+:)@}"; }
-reddit(){ open -a Helium "https://www.reddit.com/search/?q=${(j:+:)@}"; }
+google() { browser "https://www.google.com/search?q=${(j:+:)@}"; }
+youtube() { browser "https://www.youtube.com/results?search_query=${(j:+:)@}"; }
+reddit() { browser "https://www.reddit.com/search/?q=${(j:+:)@}"; }
 redditr() {
   if [[ -z "$1" ]]; then
     return 1
   fi
-  open -a Helium "https://www.reddit.com/r/${sub}/search/?q=${(j:+:)@}&restrict_sr=1"
+  browser "https://www.reddit.com/r/${sub}/search/?q=${(j:+:)@}&restrict_sr=1"
 }
-googlet(){ open -a Helium "https://translate.google.com/?sl=auto&tl=hi&op=translate&text=${(j:+:)@}"; }
-amazon(){ open -a Helium "https://www.amazon.in/s?k=${(j:+:)@}"; }
-flipkart(){ open -a Helium "https://www.flipkart.com/search?marketplace=FLIPKART&as-show=on&as=off&q=${(j:+:)@}"; }
+googlet() { browser "https://translate.google.com/?sl=auto&tl=hi&op=translate&text=${(j:+:)@}"; }
+amazon() { browser "https://www.amazon.in/s?k=${(j:+:)@}"; }
+flipkart() { browser "https://www.flipkart.com/search?marketplace=FLIPKART&as-show=on&as=off&q=${(j:+:)@}"; }
 
 # cocoapods gem path
 # export PATH="/opt/homebrew/lib/ruby/gems/4.0.0/bin:$PATH"

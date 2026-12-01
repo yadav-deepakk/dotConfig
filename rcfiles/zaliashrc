@@ -2,7 +2,6 @@
 
 setopt prompt_subst
 
-# ALIAS
 alias java="java --enable-preview"
 
 alias v=vim
@@ -15,12 +14,5 @@ alias la="ls -lah"
 alias ll="ls -larth"
 
 alias rg='rg -p'
-alias cat='bat'
 
-alias gs='git status'
-alias ga='git add'
-alias gc='git commit'
-alias gch='git checkout'
-alias gst='git stash'
-alias glo='git log --oneline'
-
+alias browser='open -a Ladybird'
