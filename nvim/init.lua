@@ -1,49 +1,52 @@
 ----------------------------
 -- options
 ----------------------------
-vim.opt.number = true
+vim.opt.number         = true
 vim.opt.relativenumber = true
-vim.opt.signcolumn = "yes"
-vim.opt.cursorline = true
-vim.opt.swapfile = false
-vim.opt.autoread = true
-vim.opt.confirm = true
-vim.opt.exrc = false
+vim.opt.signcolumn     = "yes"
+vim.opt.cursorline     = true
+vim.opt.swapfile       = false
+vim.opt.autoread       = true
+vim.opt.confirm        = true
+vim.opt.exrc           = false
 
-vim.opt.scrolloff = 15
-vim.opt.sidescrolloff = 8
+vim.opt.scrolloff      = 15
+vim.opt.sidescrolloff  = 8
 
-vim.opt.expandtab = true
-vim.opt.shiftwidth = 2
-vim.opt.tabstop = 2
-vim.opt.softtabstop = 2
+vim.opt.expandtab      = true
+vim.opt.shiftwidth     = 2
+vim.opt.tabstop        = 2
+vim.opt.softtabstop    = 2
 
-vim.opt.autoindent = true
-vim.opt.smartindent = true
+vim.opt.autoindent     = true
+vim.opt.smartindent    = true
 
-vim.opt.ignorecase = true
-vim.opt.smartcase = true
-vim.opt.hlsearch = true
-vim.opt.incsearch = true
+vim.opt.ignorecase     = true
+vim.opt.smartcase      = true
+vim.opt.hlsearch       = true
+vim.opt.incsearch      = true
 
-vim.opt.wrap = false
-vim.opt.list = true
-vim.opt.listchars = { tab = "» ", trail = "·", nbsp = "␣" }
+vim.opt.wrap           = false
+vim.opt.list           = true
+vim.opt.listchars      = { tab = "» ", trail = "·", nbsp = "␣" }
 
-vim.opt.updatetime = 250
-vim.opt.timeoutlen = 400
-vim.opt.completeopt = { "menu", "menuone", "noselect" }
+vim.opt.updatetime     = 250
+vim.opt.timeoutlen     = 400
+vim.opt.completeopt    = { "menu", "menuone", "noselect" }
 
-vim.opt.termguicolors = true
-vim.opt.winborder = "rounded"
-vim.opt.pumborder = 'rounded'
-vim.opt.winblend = 0
-vim.opt.pumblend = 0
+vim.opt.termguicolors  = true
+vim.opt.winborder      = "rounded"
+vim.opt.pumborder      = 'rounded'
+vim.opt.winblend       = 0
+vim.opt.pumblend       = 0
 
-vim.g.loaded_netrw = 1
-vim.g.have_nerd_font = true
-vim.g.mapleader = " "
-vim.g.maplocalleader = "\\"
+vim.g.have_nerd_font   = true
+vim.g.netrw_preview    = 1
+vim.g.netrw_liststyle  = 3
+vim.g.netrw_winsize    = 30
+
+vim.g.mapleader        = " "
+vim.g.maplocalleader   = "\\"
 
 ---------------------------
 -- keymaps
@@ -68,56 +71,40 @@ vim.keymap.set("v", "<s-tab>", "<gv")
 vim.keymap.set("v", "Y", '"+y')
 vim.keymap.set("v", "d", '"_d')
 
+vim.keymap.set("n", "<leader>e", "<cmd>Lex<cr>")
 vim.keymap.set("n", "<leader>q", "<cmd>quit<cr>")
-vim.keymap.set("n", "<leader>Q", "<cmd>copen<cr>")
 vim.keymap.set("n", "<leader>w", "<cmd>update<cr>")
 vim.keymap.set("n", "<leader>tt", "<cmd>botright split | terminal<cr>i")
 vim.keymap.set("n", "<leader>T", "<cmd>tabnew | terminal<cr>i")
 vim.keymap.set("n", "<leader>L", "<cmd>tabnew | terminal lazygit<cr>i")
 vim.keymap.set("n", "<leader>ba", "<cmd>tab ba<cr>")
+vim.keymap.set("n", "<leader>Q", "<cmd>copen<cr>")
+vim.keymap.set("n", "<leader>C", "<cmd>lopen<cr>")
 
 --------------------------
 -- packages
 --------------------------
 vim.pack.add {
 
-  { src = 'https://github.com/sainnhe/everforest' },
-  { src = 'https://github.com/nvim-mini/mini.icons' },
-  { src = 'https://github.com/nvim-lualine/lualine.nvim' },
-  { src = "https://github.com/kevinhwang91/nvim-hlslens" },
-
-  { src = 'https://github.com/nvim-mini/mini.files' },
   { src = 'https://github.com/ibhagwan/fzf-lua' },
 
-  { src = 'https://github.com/nvim-treesitter/nvim-treesitter',          version = 'main' },
-  { src = 'https://github.com/mason-org/mason.nvim' },
-  { src = 'https://github.com/mason-org/mason-lspconfig.nvim' },
-  { src = 'https://github.com/WhoIsSethDaniel/mason-tool-installer.nvim' },
-  { src = 'https://github.com/neovim/nvim-lspconfig' },
-
-  { src = 'https://github.com/nvim-mini/mini.completion',                version = 'stable' },
   { src = 'https://github.com/windwp/nvim-autopairs' },
   { src = 'https://github.com/windwp/nvim-ts-autotag' },
+  { src = 'https://github.com/nvim-mini/mini.completion',       version = 'stable' },
+
+  { src = 'https://github.com/mason-org/mason.nvim' },
+  { src = 'https://github.com/neovim/nvim-lspconfig' },
+  { src = 'https://github.com/nvim-treesitter/nvim-treesitter', version = 'main' },
 
   { src = 'https://github.com/mfussenegger/nvim-jdtls' },
-
-  { src = 'https://github.com/MunifTanjim/nui.nvim' },
-  { src = 'https://github.com/wojciech-kulik/xcodebuild.nvim' },
 
 }
 
 ------------------------
 -- Appearance
 ------------------------
-local MiniIcons = require('mini.icons')
-MiniIcons.setup()
-MiniIcons.mock_nvim_web_devicons()
-MiniIcons.tweak_lsp_kind()
 vim.opt.background = 'dark'
-vim.g.everforest_background = 'Hard'
-vim.g.everforest_enable_italic = true
-vim.g.everforest_transparent_background = 2
-vim.cmd.colorscheme('everforest')
+vim.cmd [[ colorscheme retrobox ]]
 local groups = {
   'Normal', 'NormalNC', 'NormalFloat', 'FloatBorder', 'FloatTitle', 'FloatFooter',
   'PmenuKind', 'Pmenu', 'PmenuKind', 'PmenuExtra',
@@ -125,25 +112,10 @@ local groups = {
 for _, group in ipairs(groups) do
   vim.api.nvim_set_hl(0, group, { bg = 'none' })
 end
-require('lualine').setup({})
-
--- hlslens
-require('hlslens').setup({})
-local kopts = { noremap = true, silent = true }
-vim.api.nvim_set_keymap('n', 'n',
-  [[<Cmd>execute('normal! ' . v:count1 . 'n')<CR><Cmd>lua require('hlslens').start()<CR>]], kopts)
-vim.api.nvim_set_keymap('n', 'N',
-  [[<Cmd>execute('normal! ' . v:count1 . 'N')<CR><Cmd>lua require('hlslens').start()<CR>]], kopts)
-vim.api.nvim_set_keymap('n', '*', [[*<Cmd>lua require('hlslens').start()<CR>]], kopts)
-vim.api.nvim_set_keymap('n', '#', [[#<Cmd>lua require('hlslens').start()<CR>]], kopts)
-vim.api.nvim_set_keymap('n', 'g*', [[g*<Cmd>lua require('hlslens').start()<CR>]], kopts)
-vim.api.nvim_set_keymap('n', 'g#', [[g#<Cmd>lua require('hlslens').start()<CR>]], kopts)
 
 -------------------------------
 -- finders
 -------------------------------
-require('mini.files').setup({})
-vim.keymap.set('n', '<leader>e', '<cmd>lua MiniFiles.open()<cr>')
 require('fzf-lua').setup({
   winopts = {
     height = 0.94,
@@ -176,22 +148,6 @@ vim.api.nvim_create_autocmd('FileType', {
 })
 
 require('mason').setup({})
-require('mason-lspconfig').setup({
-  ensure_installed = {
-    'ts_ls', 'eslint', 'html', 'cssls', 'emmet_language_server', -- react
-    'jdtls',                                                     -- spring boot (java)
-    'jsonls', 'yamlls',                                          -- package.json, application.yml
-    'lua_ls', 'bashls', 'sqlls',
-    'pyright',
-  },
-  automatic_enable = false,
-})
-require('mason-tool-installer').setup({
-  ensure_installed = {
-    'prettierd', 'prettier', 'stylua',
-    'java-debug-adapter', 'java-test',
-  },
-})
 
 vim.lsp.enable({
   'ts_ls', 'eslint', 'html', 'cssls', 'emmet_language_server', -- react
@@ -202,9 +158,6 @@ vim.lsp.enable({
 require('nvim-autopairs').setup({})
 require('nvim-ts-autotag').setup({})
 require('mini.completion').setup({})
-
--- xcodebuild.nvim
-require('xcodebuild').setup({})
 
 -------------------------------
 -- lsp diagnostics
