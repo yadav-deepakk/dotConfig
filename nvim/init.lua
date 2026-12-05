@@ -66,6 +66,8 @@ vim.keymap.set("n", "G", "Gzz")
 
 vim.keymap.set("n", "<esc><esc>", "<cmd>nohlsearch<cr>")
 vim.keymap.set("t", "<esc><esc>", "<c-\\><c-n>")
+vim.keymap.set("v", "J", ":m '>+1<CR>gv=gv")
+vim.keymap.set("v", "K", ":m '<-2<CR>gv=gv")
 vim.keymap.set("v", "<tab>", ">gv")
 vim.keymap.set("v", "<s-tab>", "<gv")
 vim.keymap.set("v", "Y", '"+y')
