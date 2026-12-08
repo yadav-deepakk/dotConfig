@@ -49,6 +49,9 @@ flipkart() { browser "https://www.flipkart.com/search?marketplace=FLIPKART&as-sh
 # jdtls - for neovim
 # export JDTLS_JVM_ARGS="-javaagent:$HOME/.local/share/nvim/mason/packages/jdtls/lombok.jar"
 
+# mdd
+export PATH="$HOME/.local/bin:$PATH"
+
 # Node Version Manager (NVM)
 export NVM_DIR="$HOME/.nvm"
 [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # Load NVM
