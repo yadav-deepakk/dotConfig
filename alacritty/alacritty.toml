@@ -49,6 +49,5 @@ bindings = [
   { key = "G", mods = "Command|Shift", chars = "\u0002G" },
   { key = "H", mods = "Command|Shift", chars = "\u0002H" },
   { key = "E", mods = "Command|Shift", chars = "\u0002E" },
-  { key = "N", mods = "Command|Shift", chars = "\u0002N" },
 
 ]
