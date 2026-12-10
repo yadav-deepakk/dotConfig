@@ -186,7 +186,11 @@ vim.api.nvim_create_autocmd('TextYankPost', {
   group = vim.api.nvim_create_augroup('HIGHLIGHT_YANK_GROUP', {}),
   pattern = '*',
   callback = function()
-    vim.hl.on_yank({ timeout = 50 })
+    if vim.hl.hl_op then
+      vim.hl.hl_op({ timeout = 150 }) -- Neovim >= 0.13 (check :help for options)
+    else
+      vim.hl.on_yank({ timeout = 150 })
+    end
   end
 })
 
